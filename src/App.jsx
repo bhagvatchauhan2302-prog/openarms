@@ -1,16 +1,46 @@
 import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
+import RequireAuth from './components/RequireAuth.jsx'
 import Home from './pages/Home.jsx'
 import Placeholder from './pages/Placeholder.jsx'
+import SignUp from './pages/SignUp.jsx'
+import LogIn from './pages/LogIn.jsx'
+import ResetPassword from './pages/ResetPassword.jsx'
+import Profile from './pages/Profile.jsx'
+import Discover from './pages/Discover.jsx'
+import Admin from './pages/Admin.jsx'
 
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
+        <Route path="signup" element={<SignUp />} />
+        <Route path="login" element={<LogIn />} />
+        <Route path="reset-password" element={<ResetPassword />} />
+        <Route
+          path="profile"
+          element={
+            <RequireAuth>
+              <Profile />
+            </RequireAuth>
+          }
+        />
         <Route
           path="discover"
-          element={<Placeholder title="Discover opportunities" story="EX-02" />}
+          element={
+            <RequireAuth>
+              <Discover />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="admin"
+          element={
+            <RequireAuth>
+              <Admin />
+            </RequireAuth>
+          }
         />
         <Route path="schedule" element={<Placeholder title="My schedule" story="EX-03" />} />
         <Route path="impact" element={<Placeholder title="My impact" story="EX-04" />} />

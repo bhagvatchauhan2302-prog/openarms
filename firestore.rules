@@ -1,0 +1,45 @@
+rules_version = '2';
+
+// OpenArms Firestore Security Rules (EX-01.5, EX-02).
+// Deny by default: anything not allowed below is refused.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function myProfile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return signedIn() && myProfile().role == 'admin';
+    }
+
+    // Volunteer profiles: each person can read and edit only their own profile.
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+
+      // A new account always starts as a volunteer; nobody can sign themselves up as an admin.
+      allow create: if isOwner(uid) && request.resource.data.role == 'volunteer';
+
+      // Owners can change their skills and availability, but never their own role.
+      allow update: if isOwner(uid)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role']);
+
+      allow delete: if false;
+    }
+
+    // Opportunities: any signed-in user can browse them.
+    // Only an administrator can add them for now; verified organisations come in EX-05.
+    match /opportunities/{id} {
+      allow read: if signedIn();
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}
