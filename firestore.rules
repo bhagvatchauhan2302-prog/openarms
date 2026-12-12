@@ -18,7 +18,9 @@ service cloud.firestore {
     }
 
     function isAdmin() {
-      return signedIn() && myProfile().role == 'admin';
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && myProfile().role == 'admin';
     }
 
     // Volunteer profiles: each person can read and edit only their own profile.
