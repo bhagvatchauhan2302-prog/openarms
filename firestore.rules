@@ -78,6 +78,13 @@ service cloud.firestore {
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status in ['booked', 'cancelled'];
 
+      // An administrator may mark a booked shift as completed (stand-in for EX-08 attendance).
+      // Volunteers cannot mark their own shifts as completed.
+      allow update: if isAdmin()
+        && resource.data.status == 'booked'
+        && request.resource.data.status == 'completed'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']);
+
       allow delete: if false;
     }
   }

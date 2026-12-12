@@ -10,6 +10,7 @@ import Profile from './pages/Profile.jsx'
 import Discover from './pages/Discover.jsx'
 import Admin from './pages/Admin.jsx'
 import Schedule from './pages/Schedule.jsx'
+import Impact from './pages/Impact.jsx'
 
 export default function App() {
   return (
@@ -51,7 +52,14 @@ export default function App() {
             </RequireAuth>
           }
         />
-        <Route path="impact" element={<Placeholder title="My impact" story="EX-04" />} />
+        <Route
+          path="impact"
+          element={
+            <RequireAuth>
+              <Impact />
+            </RequireAuth>
+          }
+        />
         <Route
           path="organisation"
           element={<Placeholder title="Organisation dashboard" story="EX-05" />}
