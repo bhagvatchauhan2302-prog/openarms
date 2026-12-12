@@ -41,7 +41,44 @@ service cloud.firestore {
     // Only an administrator can add them for now; verified organisations come in EX-05.
     match /opportunities/{id} {
       allow read: if signedIn();
-      allow create, update, delete: if isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || bookingCountChange(id);
+    }
+
+    // A volunteer may only move the "booked" count by one, and only in the same
+    // write that books or cancels their own booking (EX-03). Capacity can never be exceeded.
+    function bookingCountChange(oppId) {
+      let before = resource.data.booked;
+      let after = request.resource.data.booked;
+      let myBooking = /databases/$(database)/documents/bookings/$(oppId + '_' + request.auth.uid);
+      return signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['booked'])
+        && existsAfter(myBooking)
+        && (
+          (after == before + 1 && after <= resource.data.capacity
+            && getAfter(myBooking).data.status == 'booked')
+          || (after == before - 1 && after >= 0
+            && getAfter(myBooking).data.status == 'cancelled')
+        );
+    }
+
+    // Bookings: a volunteer sees and changes only their own.
+    // The booking ID is "<opportunityId>_<userId>", so the same person cannot book twice.
+    match /bookings/{bookingId} {
+      allow get: if signedIn() && (resource == null || resource.data.uid == request.auth.uid || isAdmin());
+      allow list: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && bookingId == request.resource.data.opportunityId + '_' + request.auth.uid
+        && request.resource.data.status == 'booked';
+
+      allow update: if signedIn()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status in ['booked', 'cancelled'];
+
+      allow delete: if false;
     }
   }
 }
