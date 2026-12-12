@@ -4,23 +4,33 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import App from './App.jsx'
 
+const renderAt = (path = '/') =>
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  )
+
 describe('App shell', () => {
   it('shows the home page with the OpenArms heading', () => {
-    render(
-      <MemoryRouter>
-        <App />
-      </MemoryRouter>,
-    )
+    renderAt()
     expect(screen.getByRole('heading', { name: 'OpenArms' })).toBeInTheDocument()
   })
 
-  it('navigates to the Discover page from the menu', async () => {
-    render(
-      <MemoryRouter>
-        <App />
-      </MemoryRouter>,
-    )
+  it('sends a logged-out visitor who clicks Discover to the login page', async () => {
+    renderAt()
     await userEvent.click(screen.getByRole('link', { name: 'Discover' }))
-    expect(screen.getByRole('heading', { name: 'Discover opportunities' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Log in' })).toBeInTheDocument()
+  })
+
+  it('shows Log in and Sign up links when nobody is logged in', () => {
+    renderAt()
+    expect(screen.getByRole('link', { name: 'Log in' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Sign up' })).toBeInTheDocument()
+  })
+
+  it('sends a logged-out visitor from the profile page to the login page', () => {
+    renderAt('/profile')
+    expect(screen.getByRole('heading', { name: 'Log in' })).toBeInTheDocument()
   })
 })
