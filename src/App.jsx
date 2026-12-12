@@ -9,6 +9,7 @@ import ResetPassword from './pages/ResetPassword.jsx'
 import Profile from './pages/Profile.jsx'
 import Discover from './pages/Discover.jsx'
 import Admin from './pages/Admin.jsx'
+import Schedule from './pages/Schedule.jsx'
 
 export default function App() {
   return (
@@ -42,7 +43,14 @@ export default function App() {
             </RequireAuth>
           }
         />
-        <Route path="schedule" element={<Placeholder title="My schedule" story="EX-03" />} />
+        <Route
+          path="schedule"
+          element={
+            <RequireAuth>
+              <Schedule />
+            </RequireAuth>
+          }
+        />
         <Route path="impact" element={<Placeholder title="My impact" story="EX-04" />} />
         <Route
           path="organisation"

@@ -1,42 +1,67 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 import OpportunityCard from '../components/OpportunityCard.jsx'
 import { getProfile } from '../lib/profile.js'
 import { listOpportunities, matchReason } from '../lib/opportunities.js'
 import { rankOpportunities } from '../lib/matchScore.js'
+import { bookShift, bookingState, listMyBookings } from '../lib/bookings.js'
 
 // EX-02: opportunities ranked by match percentage (60% skills, 40% availability).
+// EX-03: each card can be booked; full shifts and clashes are blocked.
 export default function Discover() {
   const { user } = useAuth()
   const [state, setState] = useState({ status: 'loading' })
+  const [busyId, setBusyId] = useState(null)
+  const [message, setMessage] = useState('')
+
+  const load = useCallback(
+    () =>
+      Promise.all([getProfile(user.uid), listOpportunities(), listMyBookings(user.uid)]).then(
+        ([profile, opportunities, bookings]) => {
+          const volunteer = {
+            skills: profile?.skills ?? [],
+            availability: profile?.availability ?? [],
+          }
+          return {
+            status: 'ready',
+            volunteer,
+            bookings,
+            ranked: rankOpportunities(volunteer, opportunities),
+          }
+        },
+      ),
+    [user.uid],
+  )
 
   useEffect(() => {
     let active = true
-    Promise.all([getProfile(user.uid), listOpportunities()])
-      .then(([profile, opportunities]) => {
-        if (!active) return
-        const volunteer = {
-          skills: profile?.skills ?? [],
-          availability: profile?.availability ?? [],
-        }
-        setState({
-          status: 'ready',
-          volunteer,
-          ranked: rankOpportunities(volunteer, opportunities),
-        })
-      })
+    load()
+      .then((s) => active && setState(s))
       .catch(() => active && setState({ status: 'error' }))
     return () => {
       active = false
     }
-  }, [user.uid])
+  }, [load])
+
+  async function handleBook(opp) {
+    setBusyId(opp.id)
+    setMessage('')
+    try {
+      await bookShift(user.uid, opp, state.bookings)
+      setMessage(`Booked: ${opp.title}.`)
+      setState(await load())
+    } catch (error) {
+      setMessage(error.message || 'Could not book. Please try again.')
+    }
+    setBusyId(null)
+  }
 
   if (state.status === 'loading') return <p>Finding opportunities for you…</p>
   if (state.status === 'error')
     return <p role="alert">Could not load opportunities. Please try again.</p>
 
-  const { volunteer, ranked } = state
+  const { volunteer, ranked, bookings } = state
   const profileEmpty = volunteer.skills.length === 0 && volunteer.availability.length === 0
 
   return (
@@ -55,12 +80,23 @@ export default function Discover() {
         </p>
       )}
 
+      <p role="status" className="mt-4 font-medium">
+        {message}
+      </p>
+
       {ranked.length === 0 ? (
         <p className="mt-6">No opportunities have been posted yet.</p>
       ) : (
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
           {ranked.map((opp) => (
-            <OpportunityCard key={opp.id} opportunity={opp} reason={matchReason(volunteer, opp)} />
+            <OpportunityCard
+              key={opp.id}
+              opportunity={opp}
+              reason={matchReason(volunteer, opp)}
+              booking={bookingState(bookings, opp)}
+              busy={busyId === opp.id}
+              onBook={() => handleBook(opp)}
+            />
           ))}
         </div>
       )}
