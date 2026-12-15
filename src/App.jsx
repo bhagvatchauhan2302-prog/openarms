@@ -11,6 +11,7 @@ import Discover from './pages/Discover.jsx'
 import Schedule from './pages/Schedule.jsx'
 import Impact from './pages/Impact.jsx'
 import Admin from './pages/Admin.jsx'
+import Organisation from './pages/Organisation.jsx'
 
 export default function App() {
   return (
@@ -25,7 +26,7 @@ export default function App() {
         <Route path="schedule" element={<RequireAuth><Schedule /></RequireAuth>} />
         <Route path="impact" element={<RequireAuth><Impact /></RequireAuth>} />
         <Route path="admin" element={<RequireAuth><Admin /></RequireAuth>} />
-        <Route path="organisation" element={<Placeholder title="Organisation dashboard" story="EX-05" />} />
+        <Route path="organisation" element={<Organisation />} />
         <Route path="*" element={<Placeholder title="Page not found" story="-" />} />
       </Route>
     </Routes>
