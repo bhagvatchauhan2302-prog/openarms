@@ -1,34 +1,17 @@
-// Booking and schedule (EX-03).
-// The rules (full, double booking, clash) are pure functions so they can be unit tested.
-// The capacity check also runs inside a Firestore transaction, so two people cannot
-// take the last place at the same time.
-import {
-  collection,
-  doc,
-  getDocs,
-  query,
-  runTransaction,
-  serverTimestamp,
-  where,
-} from 'firebase/firestore'
+import { collection, doc, getDocs, query, runTransaction, serverTimestamp, where } from 'firebase/firestore'
 import { db } from './firebase.js'
 import { DAYS } from './profile.js'
 
 export const bookingId = (opportunityId, uid) => `${opportunityId}_${uid}`
 
-// Two shifts clash if they are on the same day and their times overlap.
 export function shiftsOverlap(a, b) {
   return a.day === b.day && a.start < b.end && b.start < a.end
 }
 
-// Returns the first booked shift that clashes with this one, or null.
 export function findClash(myBookings, opportunity) {
   return (
     myBookings.find(
-      (b) =>
-        b.status === 'booked' &&
-        b.opportunityId !== opportunity.id &&
-        shiftsOverlap(b.shift, opportunity.shift),
+      (b) => b.status === 'booked' && b.opportunityId !== opportunity.id && shiftsOverlap(b.shift, opportunity.shift),
     ) ?? null
   )
 }
@@ -37,7 +20,6 @@ export function placesLeft(opportunity) {
   return Math.max(0, (opportunity.capacity ?? 0) - (opportunity.booked ?? 0))
 }
 
-// What the booking button on a card should show.
 export function bookingState(myBookings, opportunity) {
   const mine = myBookings.find((b) => b.opportunityId === opportunity.id && b.status === 'booked')
   if (mine) return { kind: 'booked' }
@@ -47,11 +29,9 @@ export function bookingState(myBookings, opportunity) {
   return { kind: 'open', placesLeft: placesLeft(opportunity) }
 }
 
-// Schedule order: Monday first, then by start time.
 export function sortByShift(bookings) {
   return [...bookings].sort(
-    (a, b) =>
-      DAYS.indexOf(a.shift.day) - DAYS.indexOf(b.shift.day) || a.shift.start - b.shift.start,
+    (a, b) => DAYS.indexOf(a.shift.day) - DAYS.indexOf(b.shift.day) || a.shift.start - b.shift.start,
   )
 }
 
@@ -82,8 +62,7 @@ export async function bookShift(uid, opportunity, myBookings) {
     if (bookingSnap.exists() && bookingSnap.data().status === 'booked')
       throw new BookingError('already', 'You have already booked this shift.')
     const opp = oppSnap.data()
-    if ((opp.booked ?? 0) >= opp.capacity)
-      throw new BookingError('full', 'Sorry, this shift has just filled up.')
+    if ((opp.booked ?? 0) >= opp.capacity) throw new BookingError('full', 'Sorry, this shift has just filled up.')
 
     tx.set(bookingRef, {
       uid,
@@ -108,7 +87,6 @@ export async function cancelBooking(uid, opportunityId) {
     const bookingSnap = await tx.get(bookingRef)
     if (!bookingSnap.exists() || bookingSnap.data().status !== 'booked') return
     tx.update(bookingRef, { status: 'cancelled', updatedAt: serverTimestamp() })
-    if (oppSnap.exists())
-      tx.update(oppRef, { booked: Math.max(0, (oppSnap.data().booked ?? 0) - 1) })
+    if (oppSnap.exists()) tx.update(oppRef, { booked: Math.max(0, (oppSnap.data().booked ?? 0) - 1) })
   })
 }

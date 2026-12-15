@@ -1,35 +1,16 @@
-# OpenArms
+# React + Vite
 
-Volunteer-first website (KV6014, Route A). React 18 + Vite, Tailwind CSS, React Router,
-Firebase (Authentication + Firestore), Vitest + React Testing Library.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Run it
+Currently, two official plugins are available:
 
-```
-npm install
-npm run dev        # opens the site at http://localhost:5173
-npm test           # runs all tests once
-npm run lint       # checks code style
-npm run build      # makes the production build
-```
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Connect Firebase
+## React Compiler
 
-1. Copy `.env.example` to `.env`.
-2. Paste the values from the Firebase console (Project settings > Your apps > Web app).
-3. Never commit `.env`. It is ignored by Git.
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Team workflow
+## Expanding the ESLint configuration
 
-- Never work on `main`. Make a branch for each chunk, for example `feature/EX-03-booking`.
-- Open a pull request. A teammate reviews it, and GitHub Actions must pass (lint, tests, build).
-- Write the test first for any chunk that holds a rule (see the Log Task 4 plan).
-
-## Where things are
-
-| Folder | What it holds |
-|---|---|
-| `src/lib/matchScore.js` | Matching function (EX-02.1, 19 tests in `matchScore.test.js`) |
-| `src/lib/firebase.js` | Firebase connection |
-| `src/pages/` | One file per screen. Placeholders are replaced as chunks are built |
-| `src/components/` | Shared parts such as the menu layout |
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.

@@ -31,14 +31,7 @@ export default function ResetPassword() {
         <p role="status">If an account exists for that email, a reset link is on its way.</p>
       ) : (
         <form onSubmit={handleSubmit(onSubmit)} noValidate>
-          <FormField
-            label="Email"
-            id="email"
-            type="email"
-            autoComplete="email"
-            error={errors.email?.message}
-            {...register('email')}
-          />
+          <FormField label="Email" id="email" type="email" autoComplete="email" error={errors.email?.message} {...register('email')} />
           <Button type="submit" disabled={isSubmitting} className="w-full">
             Send reset link
           </Button>

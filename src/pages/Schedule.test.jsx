@@ -13,13 +13,7 @@ vi.mock('../lib/bookings.js', async (importOriginal) => ({
 }))
 
 const booking = (id, title, day, start, end, status = 'booked') => ({
-  id,
-  opportunityId: id,
-  title,
-  organisation: 'Org',
-  location: 'Place',
-  status,
-  shift: { day, start, end },
+  id, opportunityId: id, title, organisation: 'Org', location: 'Place', status, shift: { day, start, end },
 })
 
 function renderPage() {
@@ -30,7 +24,7 @@ function renderPage() {
   )
 }
 
-describe('My schedule (EX-03)', () => {
+describe('My schedule', () => {
   it('lists booked shifts in day order and leaves out cancelled ones', async () => {
     vi.mocked(listMyBookings).mockResolvedValue([
       booking('s', 'Saturday park', 'Sat', 9, 12),
@@ -39,13 +33,9 @@ describe('My schedule (EX-03)', () => {
     ])
     renderPage()
     const items = await screen.findAllByRole('listitem')
-    expect(items.map((li) => li.querySelector('p').textContent)).toEqual([
-      'Monday kitchen',
-      'Saturday park',
-    ])
+    expect(items.map((li) => li.querySelector('p').textContent)).toEqual(['Monday kitchen', 'Saturday park'])
     expect(screen.getByText(/2 shifts booked · 6 hours planned/)).toBeInTheDocument()
   })
-
   it('removes a shift straight away when it is cancelled', async () => {
     vi.mocked(listMyBookings)
       .mockResolvedValueOnce([booking('m', 'Monday kitchen', 'Mon', 13, 16)])
@@ -56,7 +46,6 @@ describe('My schedule (EX-03)', () => {
     expect(cancelBooking).toHaveBeenCalledWith('u1', 'm')
     expect(await screen.findByText(/You have no shifts booked yet/)).toBeInTheDocument()
   })
-
   it('shows a helpful message when nothing is booked', async () => {
     vi.mocked(listMyBookings).mockResolvedValue([])
     renderPage()

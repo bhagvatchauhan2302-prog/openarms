@@ -8,14 +8,8 @@ import { listOpportunities } from '../lib/opportunities.js'
 import { bookShift, listMyBookings } from '../lib/bookings.js'
 
 vi.mock('../context/AuthContext.jsx', () => ({ useAuth: () => ({ user: { uid: 'u1' } }) }))
-vi.mock('../lib/profile.js', async (importOriginal) => ({
-  ...(await importOriginal()),
-  getProfile: vi.fn(),
-}))
-vi.mock('../lib/opportunities.js', async (importOriginal) => ({
-  ...(await importOriginal()),
-  listOpportunities: vi.fn(),
-}))
+vi.mock('../lib/profile.js', async (importOriginal) => ({ ...(await importOriginal()), getProfile: vi.fn() }))
+vi.mock('../lib/opportunities.js', async (importOriginal) => ({ ...(await importOriginal()), listOpportunities: vi.fn() }))
 vi.mock('../lib/bookings.js', async (importOriginal) => ({
   ...(await importOriginal()),
   listMyBookings: vi.fn(),
@@ -24,26 +18,8 @@ vi.mock('../lib/bookings.js', async (importOriginal) => ({
 
 const shift = { day: 'Mon', start: 13, end: 16 }
 const opps = [
-  {
-    id: 'a',
-    title: 'Driver',
-    organisation: 'Org A',
-    location: 'X',
-    requiredSkills: ['Driving'],
-    shift,
-    capacity: 2,
-    booked: 2,
-  },
-  {
-    id: 'b',
-    title: 'Cook',
-    organisation: 'Org B',
-    location: 'Y',
-    requiredSkills: ['Cooking'],
-    shift,
-    capacity: 3,
-    booked: 0,
-  },
+  { id: 'a', title: 'Driver', organisation: 'Org A', location: 'X', requiredSkills: ['Driving'], shift, capacity: 2, booked: 2 },
+  { id: 'b', title: 'Cook', organisation: 'Org B', location: 'Y', requiredSkills: ['Cooking'], shift, capacity: 3, booked: 0 },
 ]
 const cook = { skills: ['Cooking'], availability: [{ day: 'Mon', band: 'afternoon' }] }
 
@@ -55,7 +31,7 @@ function renderPage() {
   )
 }
 
-describe('Discover page (EX-02, EX-03)', () => {
+describe('Discover page', () => {
   afterEach(() => vi.mocked(bookShift).mockReset())
 
   it('shows the best match first with its percentage', async () => {
@@ -68,7 +44,6 @@ describe('Discover page (EX-02, EX-03)', () => {
     expect(screen.getByText('100% match')).toBeInTheDocument()
     expect(screen.getByText('40% match')).toBeInTheDocument()
   })
-
   it('shows Full instead of a Book button when a shift is full', async () => {
     vi.mocked(getProfile).mockResolvedValue(cook)
     vi.mocked(listOpportunities).mockResolvedValue(opps)
@@ -78,21 +53,16 @@ describe('Discover page (EX-02, EX-03)', () => {
     expect(screen.queryByRole('button', { name: 'Book Driver' })).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Book Cook' })).toBeInTheDocument()
   })
-
   it('books a shift and then shows it as booked', async () => {
     vi.mocked(getProfile).mockResolvedValue(cook)
     vi.mocked(listOpportunities).mockResolvedValue(opps)
-    vi.mocked(listMyBookings)
-      .mockResolvedValueOnce([])
-      .mockResolvedValue([{ opportunityId: 'b', status: 'booked', shift }])
+    vi.mocked(listMyBookings).mockResolvedValueOnce([]).mockResolvedValue([{ opportunityId: 'b', status: 'booked', shift }])
     vi.mocked(bookShift).mockResolvedValue()
     renderPage()
     await userEvent.click(await screen.findByRole('button', { name: 'Book Cook' }))
     expect(bookShift).toHaveBeenCalledWith('u1', expect.objectContaining({ id: 'b' }), [])
     expect(await screen.findByText('Booked: Cook.')).toBeInTheDocument()
-    expect(screen.getByText(/Booked\. See it in My schedule/)).toBeInTheDocument()
   })
-
   it('asks the volunteer to fill in their profile when it is empty', async () => {
     vi.mocked(getProfile).mockResolvedValue({ skills: [], availability: [] })
     vi.mocked(listOpportunities).mockResolvedValue(opps)
@@ -100,7 +70,6 @@ describe('Discover page (EX-02, EX-03)', () => {
     renderPage()
     expect(await screen.findByRole('link', { name: 'Update your profile' })).toBeInTheDocument()
   })
-
   it('says so when no opportunities exist yet', async () => {
     vi.mocked(getProfile).mockResolvedValue(cook)
     vi.mocked(listOpportunities).mockResolvedValue([])

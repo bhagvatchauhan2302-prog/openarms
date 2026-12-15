@@ -25,10 +25,7 @@ export default function Layout() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <header className="bg-teal-700 text-white">
-        <nav
-          aria-label="Main"
-          className="mx-auto flex max-w-5xl flex-wrap items-center gap-4 px-4 py-3"
-        >
+        <nav aria-label="Main" className="mx-auto flex max-w-5xl flex-wrap items-center gap-4 px-4 py-3">
           <span className="text-lg font-bold">OpenArms</span>
           {links.map(([to, label]) => (
             <NavLink key={to} to={to} end={to === '/'} className={linkClass}>
@@ -41,11 +38,7 @@ export default function Layout() {
                 <NavLink to="/profile" className={linkClass}>
                   Profile
                 </NavLink>
-                <button
-                  type="button"
-                  onClick={handleLogOut}
-                  className="rounded px-2 py-1 hover:bg-teal-600"
-                >
+                <button type="button" onClick={handleLogOut} className="rounded px-2 py-1 hover:bg-teal-600">
                   Log out
                 </button>
               </>

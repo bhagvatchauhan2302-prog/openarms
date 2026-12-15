@@ -1,5 +1,4 @@
-// Firebase connection. The keys come from a local .env file (see .env.example),
-// which is never committed to GitHub.
+// Firebase connection. The keys come from the .env file.
 import { initializeApp } from 'firebase/app'
 import { getAuth } from 'firebase/auth'
 import { getFirestore } from 'firebase/firestore'
@@ -16,5 +15,5 @@ const firebaseConfig = {
 export const firebaseReady = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId)
 
 const app = firebaseReady ? initializeApp(firebaseConfig) : null
-export const auth = app ? getAuth(app) : null
-export const db = app ? getFirestore(app) : null
+export const auth = app ? getAuth(app) : null // accounts
+export const db = app ? getFirestore(app) : null // database

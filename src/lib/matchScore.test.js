@@ -58,19 +58,14 @@ describe('availabilityMatch', () => {
 })
 
 describe('matchScore', () => {
-  const volunteer = {
-    skills: ['cooking'],
-    availability: [{ day: 'Mon', band: 'afternoon' }],
-  }
+  const volunteer = { skills: ['cooking'], availability: [{ day: 'Mon', band: 'afternoon' }] }
   const shift = { day: 'Mon', start: 13, end: 16 }
 
   it('returns 100 for a perfect match', () => {
     expect(matchScore(volunteer, { requiredSkills: ['cooking'] }, shift)).toBe(100)
   })
   it('weights skills 60% and availability 40%', () => {
-    // skills 0 (needs driving), availability 1 -> 40
     expect(matchScore(volunteer, { requiredSkills: ['driving'] }, shift)).toBe(40)
-    // skills 1, availability 0 -> 60
     const other = { day: 'Tue', start: 13, end: 16 }
     expect(matchScore(volunteer, { requiredSkills: ['cooking'] }, other)).toBe(60)
   })
@@ -81,32 +76,24 @@ describe('matchScore', () => {
     expect(s).toBeLessThanOrEqual(100)
   })
   it('returns 0 for a volunteer with no skills and no availability', () => {
-    expect(
-      matchScore({ skills: [], availability: [] }, { requiredSkills: ['cooking'] }, shift),
-    ).toBe(0)
+    expect(matchScore({ skills: [], availability: [] }, { requiredSkills: ['cooking'] }, shift)).toBe(0)
   })
 })
 
 describe('rankOpportunities', () => {
-  const volunteer = {
-    skills: ['cooking'],
-    availability: [{ day: 'Mon', band: 'afternoon' }],
-  }
+  const volunteer = { skills: ['cooking'], availability: [{ day: 'Mon', band: 'afternoon' }] }
+  const items = () => [
+    { id: 'a', requiredSkills: ['driving'], shift: { day: 'Mon', start: 13, end: 16 } },
+    { id: 'b', requiredSkills: ['cooking'], shift: { day: 'Mon', start: 13, end: 16 } },
+  ]
   it('sorts the best match first and adds the score to each item', () => {
-    const items = [
-      { id: 'a', requiredSkills: ['driving'], shift: { day: 'Mon', start: 13, end: 16 } },
-      { id: 'b', requiredSkills: ['cooking'], shift: { day: 'Mon', start: 13, end: 16 } },
-    ]
-    const ranked = rankOpportunities(volunteer, items)
+    const ranked = rankOpportunities(volunteer, items())
     expect(ranked.map((r) => r.id)).toEqual(['b', 'a'])
     expect(ranked[0].score).toBe(100)
   })
   it('does not change the original array order', () => {
-    const items = [
-      { id: 'a', requiredSkills: ['driving'], shift: { day: 'Mon', start: 13, end: 16 } },
-      { id: 'b', requiredSkills: ['cooking'], shift: { day: 'Mon', start: 13, end: 16 } },
-    ]
-    rankOpportunities(volunteer, items)
-    expect(items.map((i) => i.id)).toEqual(['a', 'b'])
+    const list = items()
+    rankOpportunities(volunteer, list)
+    expect(list.map((i) => i.id)).toEqual(['a', 'b'])
   })
 })

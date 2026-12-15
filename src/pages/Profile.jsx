@@ -10,6 +10,7 @@ export default function Profile() {
   const [availability, setAvailability] = useState([])
   const [status, setStatus] = useState('loading')
 
+  // Load the saved profile once, when the page opens.
   useEffect(() => {
     let active = true
     getProfile(user.uid)
@@ -66,7 +67,7 @@ export default function Profile() {
 
       <fieldset className="mt-6">
         <legend className="mb-2 text-lg font-semibold">When are you free?</legend>
-        <p className="mb-2 text-sm text-slate-600">Morning 6–12, afternoon 12–5, evening 5–10.</p>
+        <p className="mb-2 text-sm text-slate-600">Morning 6-12, afternoon 12-5, evening 5-10.</p>
         <AvailabilityGrid
           value={availability}
           onToggle={(day, band) => setAvailability((a) => toggleSlot(a, day, band))}
@@ -79,9 +80,7 @@ export default function Profile() {
         </Button>
         <p role="status" className="text-sm">
           {status === 'saved' && 'Profile saved.'}
-          {status === 'error' && (
-            <span className="text-red-700">Could not save. Please try again.</span>
-          )}
+          {status === 'error' && <span className="text-red-700">Could not save. Please try again.</span>}
         </p>
       </div>
     </section>

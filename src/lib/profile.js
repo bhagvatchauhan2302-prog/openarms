@@ -1,19 +1,10 @@
-// Volunteer profile: skills and weekly availability (EX-01.3, EX-01.4).
-// Availability uses the same day + band format as the matching function.
+// Volunteer profile: skills and weekly availability.
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore'
 import { db } from './firebase.js'
 
 export const SKILLS = [
-  'Admin',
-  'Cooking',
-  'Driving',
-  'Event support',
-  'First aid',
-  'Fundraising',
-  'Gardening',
-  'IT support',
-  'Languages',
-  'Tutoring',
+  'Admin', 'Cooking', 'Driving', 'Event support', 'First aid',
+  'Fundraising', 'Gardening', 'IT support', 'Languages', 'Tutoring',
 ]
 export const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 export const BANDS = ['morning', 'afternoon', 'evening']
