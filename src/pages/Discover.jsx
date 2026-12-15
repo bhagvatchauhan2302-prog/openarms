@@ -61,7 +61,7 @@ export default function Discover() {
       {profileEmpty && (
         <p className="mt-4 rounded border border-amber-300 bg-amber-50 p-3">
           Add your skills and free times to get better matches.{' '}
-          <Link to="/profile" className="text-teal-700 underline">Update your profile</Link>
+          <Link to="/profile" className="font-medium text-green-700 underline hover:text-green-800">Update your profile</Link>
         </p>
       )}
 
