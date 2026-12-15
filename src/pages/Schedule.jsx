@@ -4,7 +4,6 @@ import { useAuth } from '../context/AuthContext.jsx'
 import { cancelBooking, listMyBookings, sortByShift } from '../lib/bookings.js'
 import { formatShift, shiftHours } from '../lib/opportunities.js'
 
-// EX-03: the volunteer's booked shifts in day and time order, with cancel.
 export default function Schedule() {
   const { user } = useAuth()
   const [bookings, setBookings] = useState(null)
@@ -12,8 +11,7 @@ export default function Schedule() {
   const [busyId, setBusyId] = useState(null)
 
   const load = useCallback(
-    () =>
-      listMyBookings(user.uid).then((all) => sortByShift(all.filter((b) => b.status === 'booked'))),
+    () => listMyBookings(user.uid).then((all) => sortByShift(all.filter((b) => b.status === 'booked'))),
     [user.uid],
   )
 
@@ -49,22 +47,16 @@ export default function Schedule() {
       {bookings.length === 0 ? (
         <p className="mt-4">
           You have no shifts booked yet.{' '}
-          <Link to="/discover" className="text-teal-700 underline">
-            Find an opportunity
-          </Link>
+          <Link to="/discover" className="text-teal-700 underline">Find an opportunity</Link>
         </p>
       ) : (
         <>
           <p className="mt-1 text-slate-600">
-            {bookings.length} {bookings.length === 1 ? 'shift' : 'shifts'} booked · {totalHours}{' '}
-            hours planned
+            {bookings.length} {bookings.length === 1 ? 'shift' : 'shifts'} booked · {totalHours} hours planned
           </p>
           <ul className="mt-4 space-y-3">
             {bookings.map((b) => (
-              <li
-                key={b.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white p-4"
-              >
+              <li key={b.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white p-4">
                 <div>
                   <p className="font-semibold">{b.title}</p>
                   <p className="text-sm text-slate-600">

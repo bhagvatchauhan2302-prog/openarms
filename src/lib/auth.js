@@ -1,5 +1,3 @@
-// Thin wrapper around Firebase Authentication, so screens can be tested
-// without a real Firebase project.
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
@@ -29,19 +27,12 @@ export function resetPassword({ email }) {
   return sendPasswordResetEmail(auth, email)
 }
 
-// Turn Firebase error codes into messages a volunteer can act on.
 export function friendlyError(error) {
   const code = error?.code ?? ''
   if (code === 'auth/email-already-in-use') return 'An account with this email already exists.'
-  if (
-    code === 'auth/invalid-credential' ||
-    code === 'auth/wrong-password' ||
-    code === 'auth/user-not-found'
-  )
+  if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found')
     return 'Email or password is not correct.'
-  if (code === 'auth/too-many-requests')
-    return 'Too many attempts. Please wait a moment and try again.'
-  if (code === 'auth/network-request-failed')
-    return 'No connection. Check your internet and try again.'
+  if (code === 'auth/too-many-requests') return 'Too many attempts. Please wait a moment and try again.'
+  if (code === 'auth/network-request-failed') return 'No connection. Check your internet and try again.'
   return 'Something went wrong. Please try again.'
 }

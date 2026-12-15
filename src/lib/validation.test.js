@@ -1,15 +1,10 @@
 import { describe, it, expect } from 'vitest'
 import { signUpSchema, logInSchema } from './validation.js'
 
-const valid = {
-  name: 'Sam Lee',
-  email: 'sam@example.com',
-  password: 'Volunteer1',
-  confirmPassword: 'Volunteer1',
-}
+const valid = { name: 'Sam Lee', email: 'sam@example.com', password: 'Volunteer1', confirmPassword: 'Volunteer1' }
 const firstError = (result) => result.error.issues[0].message
 
-describe('signUpSchema (EX-01.1)', () => {
+describe('signUpSchema', () => {
   it('accepts valid details', () => {
     expect(signUpSchema.safeParse(valid).success).toBe(true)
   })
@@ -19,19 +14,11 @@ describe('signUpSchema (EX-01.1)', () => {
     expect(firstError(r)).toBe('Use at least 8 characters')
   })
   it('rejects a password with no capital letter', () => {
-    const r = signUpSchema.safeParse({
-      ...valid,
-      password: 'volunteer1',
-      confirmPassword: 'volunteer1',
-    })
+    const r = signUpSchema.safeParse({ ...valid, password: 'volunteer1', confirmPassword: 'volunteer1' })
     expect(firstError(r)).toBe('Add a capital letter')
   })
   it('rejects a password with no number', () => {
-    const r = signUpSchema.safeParse({
-      ...valid,
-      password: 'Volunteers',
-      confirmPassword: 'Volunteers',
-    })
+    const r = signUpSchema.safeParse({ ...valid, password: 'Volunteers', confirmPassword: 'Volunteers' })
     expect(firstError(r)).toBe('Add a number')
   })
   it('rejects passwords that do not match', () => {
@@ -49,7 +36,7 @@ describe('signUpSchema (EX-01.1)', () => {
   })
 })
 
-describe('logInSchema (EX-01.2)', () => {
+describe('logInSchema', () => {
   it('needs an email and a password', () => {
     expect(logInSchema.safeParse({ email: 'sam@example.com', password: 'x' }).success).toBe(true)
     expect(logInSchema.safeParse({ email: 'sam@example.com', password: '' }).success).toBe(false)

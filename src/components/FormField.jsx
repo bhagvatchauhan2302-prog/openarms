@@ -1,7 +1,5 @@
 import { forwardRef } from 'react'
 
-// A labelled input with its error message, so every form looks and reads the same.
-// forwardRef passes the input's ref to React Hook Form, which needs it to read the value.
 const FormField = forwardRef(function FormField({ label, id, error, ...inputProps }, ref) {
   return (
     <div className="mb-4">

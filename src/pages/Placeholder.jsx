@@ -1,5 +1,3 @@
-// Temporary page for a feature that is not built yet. Each one is replaced
-// by the real screen when its story chunk is done (see the Log Task 4 plan).
 export default function Placeholder({ title, story }) {
   return (
     <section>

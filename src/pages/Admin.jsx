@@ -60,32 +60,25 @@ export default function Admin() {
   return (
     <section>
       <h1 className="text-2xl font-bold">Admin</h1>
-      <p role="status" className="mt-2 font-medium">
-        {message}
-      </p>
+      <p role="status" className="mt-2 font-medium">{message}</p>
 
       <h2 className="mt-6 text-lg font-semibold">Sample data</h2>
-      <p className="mt-1 text-slate-600">
-        Made-up test opportunities, labelled "Sample". Click once only.
-      </p>
+      <p className="mt-1 text-slate-600">Made-up test opportunities, labelled "Sample". Click once only.</p>
       <Button type="button" className="mt-2" onClick={handleSeed} disabled={busy}>
         Add sample opportunities
       </Button>
 
       <h2 className="mt-8 text-lg font-semibold">Mark shifts as completed</h2>
       <p className="mt-1 text-slate-600">
-        Until organisations can confirm attendance (EX-08), an administrator marks a booked shift as
-        completed. Only completed shifts count towards hours and badges.
+        Until organisations can confirm attendance (EX-08), an administrator marks a booked shift as completed.
+        Only completed shifts count towards hours and badges.
       </p>
       {booked.length === 0 ? (
         <p className="mt-2">No booked shifts waiting.</p>
       ) : (
         <ul className="mt-3 space-y-2">
           {booked.map((b) => (
-            <li
-              key={b.id}
-              className="flex flex-wrap items-center justify-between gap-2 rounded border border-slate-200 bg-white p-3"
-            >
+            <li key={b.id} className="flex flex-wrap items-center justify-between gap-2 rounded border border-slate-200 bg-white p-3">
               <span>
                 <span className="font-medium">{b.title}</span> · {formatShift(b.shift)}
               </span>

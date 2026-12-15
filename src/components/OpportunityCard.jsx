@@ -1,15 +1,9 @@
 import { formatShift, shiftHours } from '../lib/opportunities.js'
 
-// One opportunity on the Discover page. The match badge sits next to the title,
-// as the Designer's Log 3 testing recommended.
 export default function OpportunityCard({ opportunity, reason, booking, onBook, busy }) {
   const { title, organisation, location, shift, requiredSkills, score } = opportunity
   const tone =
-    score >= 70
-      ? 'bg-teal-700 text-white'
-      : score >= 40
-        ? 'bg-amber-200 text-amber-950'
-        : 'bg-slate-200 text-slate-800'
+    score >= 70 ? 'bg-teal-700 text-white' : score >= 40 ? 'bg-amber-200 text-amber-950' : 'bg-slate-200 text-slate-800'
 
   return (
     <article className="flex flex-col rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
@@ -18,10 +12,7 @@ export default function OpportunityCard({ opportunity, reason, booking, onBook, 
           <h2 className="text-lg font-semibold">{title}</h2>
           <p className="text-sm text-slate-600">{organisation}</p>
         </div>
-        <span
-          className={`shrink-0 rounded-full px-3 py-1 text-sm font-bold ${tone}`}
-          aria-label={`${score} percent match`}
-        >
+        <span className={`shrink-0 rounded-full px-3 py-1 text-sm font-bold ${tone}`} aria-label={`${score} percent match`}>
           {score}% match
         </span>
       </div>
@@ -31,9 +22,7 @@ export default function OpportunityCard({ opportunity, reason, booking, onBook, 
       {requiredSkills.length > 0 && (
         <ul className="mt-2 flex flex-wrap gap-1" aria-label="Skills needed">
           {requiredSkills.map((s) => (
-            <li key={s} className="rounded-full bg-slate-100 px-2 py-0.5 text-xs">
-              {s}
-            </li>
+            <li key={s} className="rounded-full bg-slate-100 px-2 py-0.5 text-xs">{s}</li>
           ))}
         </ul>
       )}
@@ -49,11 +38,9 @@ export default function OpportunityCard({ opportunity, reason, booking, onBook, 
 }
 
 function BookingAction({ state, title, onBook, busy }) {
-  if (state.kind === 'booked')
-    return <p className="font-medium text-teal-800">✓ Booked. See it in My schedule.</p>
+  if (state.kind === 'booked') return <p className="font-medium text-teal-800">✓ Booked. See it in My schedule.</p>
   if (state.kind === 'full') return <p className="font-medium text-slate-600">Full</p>
-  if (state.kind === 'clash')
-    return <p className="text-sm text-amber-900">Clashes with your booking: {state.with}</p>
+  if (state.kind === 'clash') return <p className="text-sm text-amber-900">Clashes with your booking: {state.with}</p>
   return (
     <div className="flex items-center justify-between gap-2">
       <span className="text-sm text-slate-600">

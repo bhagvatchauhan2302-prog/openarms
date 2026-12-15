@@ -1,11 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import {
-  formatHour,
-  formatShift,
-  shiftHours,
-  matchReason,
-  SAMPLE_OPPORTUNITIES,
-} from './opportunities.js'
+import { formatHour, formatShift, shiftHours, matchReason, SAMPLE_OPPORTUNITIES } from './opportunities.js'
 import { rankOpportunities } from './matchScore.js'
 
 describe('shift display helpers', () => {
@@ -14,7 +8,7 @@ describe('shift display helpers', () => {
     expect(formatHour(9.5)).toBe('09:30')
   })
   it('formats a shift as day and time range', () => {
-    expect(formatShift({ day: 'Mon', start: 13, end: 16 })).toBe('Mon 13:00–16:00')
+    expect(formatShift({ day: 'Mon', start: 13, end: 16 })).toBe('Mon 13:00-16:00')
   })
   it('works out shift length and never goes negative', () => {
     expect(shiftHours({ start: 13, end: 16 })).toBe(3)
@@ -22,32 +16,28 @@ describe('shift display helpers', () => {
   })
 })
 
-describe('matchReason (EX-02 match explanation)', () => {
+describe('matchReason', () => {
   const volunteer = { skills: ['cooking'], availability: [{ day: 'Mon', band: 'afternoon' }] }
   const shift = { day: 'Mon', start: 13, end: 16 }
 
   it('names matched skills and a free day', () => {
-    const opp = { requiredSkills: ['Cooking', 'Driving'], shift }
-    expect(matchReason(volunteer, opp)).toBe('Matches 1 of 2 skills; you are free on Mon.')
+    expect(matchReason(volunteer, { requiredSkills: ['Cooking', 'Driving'], shift })).toBe(
+      'Matches 1 of 2 skills; you are free on Mon.',
+    )
   })
   it('says when no skills are needed', () => {
-    expect(matchReason(volunteer, { requiredSkills: [], shift })).toBe(
-      'No special skills needed; you are free on Mon.',
-    )
+    expect(matchReason(volunteer, { requiredSkills: [], shift })).toBe('No special skills needed; you are free on Mon.')
   })
   it('says when the shift is outside free times', () => {
     const opp = { requiredSkills: ['Cooking'], shift: { day: 'Tue', start: 13, end: 16 } }
-    expect(matchReason(volunteer, opp)).toBe(
-      'Matches 1 of 1 skill; this is outside your free times.',
-    )
+    expect(matchReason(volunteer, opp)).toBe('Matches 1 of 1 skill; this is outside your free times.')
   })
   it('says when the volunteer is free for only part of the shift', () => {
     const opp = { requiredSkills: [], shift: { day: 'Mon', start: 11, end: 13 } }
     expect(matchReason(volunteer, opp)).toContain('free for part of this shift')
   })
   it('does not count a duplicated skill twice', () => {
-    const opp = { requiredSkills: ['Cooking', 'cooking'], shift }
-    expect(matchReason(volunteer, opp)).toContain('Matches 1 of 1 skill;')
+    expect(matchReason(volunteer, { requiredSkills: ['Cooking', 'cooking'], shift })).toContain('Matches 1 of 1 skill;')
   })
 })
 

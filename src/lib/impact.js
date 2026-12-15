@@ -1,13 +1,4 @@
-// Hours, impact and badges (EX-04). Only completed shifts count.
-import {
-  collection,
-  doc,
-  getDocs,
-  query,
-  serverTimestamp,
-  updateDoc,
-  where,
-} from 'firebase/firestore'
+import { collection, doc, getDocs, query, serverTimestamp, updateDoc, where } from 'firebase/firestore'
 import { db } from './firebase.js'
 import { shiftHours } from './opportunities.js'
 import { BADGES } from '../config/badges.js'
@@ -22,19 +13,13 @@ export function impactSummary(bookings) {
   }
 }
 
-// Every badge with whether it is earned and how far along the volunteer is.
 export function badgeProgress(summary, badges = BADGES) {
   return badges.map((badge) => {
     const value = summary[badge.measure] ?? 0
-    return {
-      ...badge,
-      value: Math.min(value, badge.target),
-      earned: value >= badge.target,
-    }
+    return { ...badge, value: Math.min(value, badge.target), earned: value >= badge.target }
   })
 }
 
-// Admin stand-in for attendance until organisations can confirm it (EX-08).
 export async function listBookedForAdmin() {
   const q = query(collection(db, 'bookings'), where('status', '==', 'booked'))
   const snap = await getDocs(q)
@@ -42,8 +27,5 @@ export async function listBookedForAdmin() {
 }
 
 export async function markCompleted(bookingId) {
-  await updateDoc(doc(db, 'bookings', bookingId), {
-    status: 'completed',
-    updatedAt: serverTimestamp(),
-  })
+  await updateDoc(doc(db, 'bookings', bookingId), { status: 'completed', updatedAt: serverTimestamp() })
 }

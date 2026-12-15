@@ -1,16 +1,9 @@
 import { describe, it, expect } from 'vitest'
-import {
-  bookingId,
-  shiftsOverlap,
-  findClash,
-  placesLeft,
-  bookingState,
-  sortByShift,
-} from './bookings.js'
+import { bookingId, shiftsOverlap, findClash, placesLeft, bookingState, sortByShift } from './bookings.js'
 
 const mon13to16 = { day: 'Mon', start: 13, end: 16 }
 
-describe('shiftsOverlap (EX-03 clash rule)', () => {
+describe('shiftsOverlap (clash rule)', () => {
   it('finds an overlap on the same day', () => {
     expect(shiftsOverlap(mon13to16, { day: 'Mon', start: 15, end: 17 })).toBe(true)
   })
@@ -28,17 +21,10 @@ describe('shiftsOverlap (EX-03 clash rule)', () => {
 describe('findClash', () => {
   const myBookings = [
     { opportunityId: 'a', title: 'Kitchen', status: 'booked', shift: mon13to16 },
-    {
-      opportunityId: 'b',
-      title: 'Old one',
-      status: 'cancelled',
-      shift: { day: 'Tue', start: 9, end: 12 },
-    },
+    { opportunityId: 'b', title: 'Old one', status: 'cancelled', shift: { day: 'Tue', start: 9, end: 12 } },
   ]
   it('returns the clashing booked shift', () => {
-    expect(
-      findClash(myBookings, { id: 'c', shift: { day: 'Mon', start: 14, end: 17 } }).title,
-    ).toBe('Kitchen')
+    expect(findClash(myBookings, { id: 'c', shift: { day: 'Mon', start: 14, end: 17 } }).title).toBe('Kitchen')
   })
   it('ignores cancelled bookings', () => {
     expect(findClash(myBookings, { id: 'c', shift: { day: 'Tue', start: 10, end: 11 } })).toBeNull()
@@ -49,13 +35,7 @@ describe('findClash', () => {
 })
 
 describe('placesLeft and bookingState (what the Book button shows)', () => {
-  const opp = {
-    id: 'x',
-    title: 'Driver',
-    capacity: 2,
-    booked: 1,
-    shift: { day: 'Wed', start: 10, end: 12 },
-  }
+  const opp = { id: 'x', title: 'Driver', capacity: 2, booked: 1, shift: { day: 'Wed', start: 10, end: 12 } }
 
   it('counts places left and never goes below zero', () => {
     expect(placesLeft(opp)).toBe(1)
@@ -76,14 +56,7 @@ describe('placesLeft and bookingState (what the Book button shows)', () => {
     expect(bookingState(mine, opp).kind).toBe('open')
   })
   it('shows a clash with the other booking title', () => {
-    const mine = [
-      {
-        opportunityId: 'y',
-        title: 'Tutor',
-        status: 'booked',
-        shift: { day: 'Wed', start: 11, end: 13 },
-      },
-    ]
+    const mine = [{ opportunityId: 'y', title: 'Tutor', status: 'booked', shift: { day: 'Wed', start: 11, end: 13 } }]
     expect(bookingState(mine, opp)).toEqual({ kind: 'clash', with: 'Tutor' })
   })
 })
@@ -103,6 +76,5 @@ describe('sortByShift (schedule order)', () => {
 describe('bookingId', () => {
   it('is the same for the same person and shift, so one person cannot book twice', () => {
     expect(bookingId('opp1', 'u1')).toBe('opp1_u1')
-    expect(bookingId('opp1', 'u1')).toBe(bookingId('opp1', 'u1'))
   })
 })

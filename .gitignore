@@ -22,8 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
-# Secrets
+# Secrets and Firebase cache
 .env
 .env.*
 !.env.example
+.firebase

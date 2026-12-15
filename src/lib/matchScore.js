@@ -1,4 +1,4 @@
-// OpenArms matching: version 2 (after fixing the five failing tests)
+// OpenArms matching: 60% skills + 40% availability.
 const BANDS = {
   morning: [6, 12],
   afternoon: [12, 17],
@@ -9,7 +9,7 @@ const clean = (skill) => skill.trim().toLowerCase()
 
 export function skillsMatch(volunteerSkills, requiredSkills) {
   const required = new Set(requiredSkills.map(clean))
-  if (required.size === 0) return 1 // nothing required, so nothing is missing
+  if (required.size === 0) return 1 
   const have = new Set(volunteerSkills.map(clean))
   let matched = 0
   for (const skill of required) {
@@ -21,7 +21,7 @@ export function skillsMatch(volunteerSkills, requiredSkills) {
 export function availabilityMatch(availability, shift) {
   const length = shift.end - shift.start
   if (length <= 0) return 0
-  // count each day+band once, so a duplicated slot cannot be counted twice
+ 
   const slots = new Set(availability.filter((s) => s.day === shift.day).map((s) => s.band))
   let covered = 0
   for (const band of slots) {

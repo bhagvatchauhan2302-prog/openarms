@@ -1,4 +1,3 @@
-// Form rules for EX-01. Kept separate from the screens so they can be unit tested.
 import { z } from 'zod'
 
 export const passwordRule = z

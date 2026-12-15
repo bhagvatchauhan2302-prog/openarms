@@ -30,40 +30,13 @@ export default function SignUp() {
     <section className="mx-auto max-w-md">
       <h1 className="mb-6 text-2xl font-bold">Create your account</h1>
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <FormField
-          label="Full name"
-          id="name"
-          autoComplete="name"
-          error={errors.name?.message}
-          {...register('name')}
-        />
-        <FormField
-          label="Email"
-          id="email"
-          type="email"
-          autoComplete="email"
-          error={errors.email?.message}
-          {...register('email')}
-        />
-        <FormField
-          label="Password"
-          id="password"
-          type="password"
-          autoComplete="new-password"
-          error={errors.password?.message}
-          {...register('password')}
-        />
+        <FormField label="Full name" id="name" autoComplete="name" error={errors.name?.message} {...register('name')} />
+        <FormField label="Email" id="email" type="email" autoComplete="email" error={errors.email?.message} {...register('email')} />
+        <FormField label="Password" id="password" type="password" autoComplete="new-password" error={errors.password?.message} {...register('password')} />
         <p className="-mt-3 mb-4 text-sm text-slate-600">
           At least 8 characters, with a capital letter, a lower-case letter and a number.
         </p>
-        <FormField
-          label="Confirm password"
-          id="confirmPassword"
-          type="password"
-          autoComplete="new-password"
-          error={errors.confirmPassword?.message}
-          {...register('confirmPassword')}
-        />
+        <FormField label="Confirm password" id="confirmPassword" type="password" autoComplete="new-password" error={errors.confirmPassword?.message} {...register('confirmPassword')} />
         {serverError && (
           <p role="alert" className="mb-4 text-red-700">
             {serverError}

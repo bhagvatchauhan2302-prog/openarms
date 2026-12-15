@@ -31,22 +31,8 @@ export default function LogIn() {
     <section className="mx-auto max-w-md">
       <h1 className="mb-6 text-2xl font-bold">Log in</h1>
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <FormField
-          label="Email"
-          id="email"
-          type="email"
-          autoComplete="email"
-          error={errors.email?.message}
-          {...register('email')}
-        />
-        <FormField
-          label="Password"
-          id="password"
-          type="password"
-          autoComplete="current-password"
-          error={errors.password?.message}
-          {...register('password')}
-        />
+        <FormField label="Email" id="email" type="email" autoComplete="email" error={errors.email?.message} {...register('email')} />
+        <FormField label="Password" id="password" type="password" autoComplete="current-password" error={errors.password?.message} {...register('password')} />
         {serverError && (
           <p role="alert" className="mb-4 text-red-700">
             {serverError}

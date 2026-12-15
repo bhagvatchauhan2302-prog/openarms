@@ -1,6 +1,6 @@
 import { BANDS, DAYS, hasSlot } from '../lib/profile.js'
 
-// Day × band grid (EX-01.4). Each cell is a real checkbox, so it works with keyboard and screen readers.
+// Day x band grid. Each cell is a real checkbox, so it works with keyboard and screen readers.
 export default function AvailabilityGrid({ value, onToggle }) {
   return (
     <div className="overflow-x-auto">
@@ -8,22 +8,16 @@ export default function AvailabilityGrid({ value, onToggle }) {
         <caption className="sr-only">Weekly availability</caption>
         <thead>
           <tr>
-            <th scope="col" className="p-2 text-left">
-              Day
-            </th>
+            <th scope="col" className="p-2 text-left">Day</th>
             {BANDS.map((band) => (
-              <th key={band} scope="col" className="p-2 capitalize">
-                {band}
-              </th>
+              <th key={band} scope="col" className="p-2 capitalize">{band}</th>
             ))}
           </tr>
         </thead>
         <tbody>
           {DAYS.map((day) => (
             <tr key={day} className="border-t border-slate-200">
-              <th scope="row" className="p-2 text-left">
-                {day}
-              </th>
+              <th scope="row" className="p-2 text-left">{day}</th>
               {BANDS.map((band) => (
                 <td key={band} className="p-2 text-center">
                   <input
