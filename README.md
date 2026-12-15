@@ -1,16 +1,36 @@
-# React + Vite
+# OpenArms
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A volunteer-first website (KV6014 Computing Group Project, Challenge 2, Route A).
+Volunteers set their skills and free times, see short shifts ranked by match, book them,
+and track their hours and badges.
 
-Currently, two official plugins are available:
+**Live site:** https://openarms-bdfee.web.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+- Sign up, log in, password reset
+- Profile: skills and weekly availability (day × morning/afternoon/evening)
+- Discover: opportunities ranked by match % (60% skills, 40% availability), with a reason
+- Booking: capacity checked in a Firestore transaction; double booking and clashes blocked
+- My schedule: booked shifts in order, with cancel
+- My impact: hours and badges from completed shifts only (badge rules in `src/config/badges.js`)
+- Admin: sample data and marking shifts completed
+- Firestore Security Rules: users see and change only their own data
+- Organisation tools (EX-05, EX-06): designed in Figma, planned for the next sprints
 
-## React Compiler
+## Tech
+React 18 + Vite, React Router, Tailwind CSS, React Hook Form + Zod,
+Firebase Authentication, Cloud Firestore, Firebase Hosting,
+Vitest + React Testing Library, ESLint, Prettier, GitHub Actions.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run it
+```
+npm install
+npm run dev      # http://localhost:5173
+npm test         # 83 automated tests
+npm run lint
+npm run build
+```
+Copy `.env.example` to `.env` and add the Firebase web app values. `.env` is never committed.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Team workflow
+One branch per chunk, pull request, GitHub Actions must pass (lint, tests, build), then merge.
