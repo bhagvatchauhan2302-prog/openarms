@@ -11,7 +11,11 @@ const links = [
 ]
 
 const linkClass = ({ isActive }) =>
-  `rounded px-2 py-1 hover:bg-teal-600 ${isActive ? 'bg-teal-900' : ''}`
+  `rounded-lg px-3 py-1.5 text-sm transition-colors ${
+    isActive
+      ? 'bg-green-50 font-medium text-green-700'
+      : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+  }`
 
 export default function Layout() {
   const { user } = useAuth()
@@ -23,10 +27,10 @@ export default function Layout() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="bg-teal-700 text-white">
-        <nav aria-label="Main" className="mx-auto flex max-w-5xl flex-wrap items-center gap-4 px-4 py-3">
-          <span className="text-lg font-bold">OpenArms</span>
+    <div className="min-h-screen bg-white text-gray-900">
+      <header className="sticky top-0 z-10 border-b border-gray-200 bg-white/90 backdrop-blur">
+        <nav aria-label="Main" className="mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-4 py-3">
+          <span className="mr-4 text-lg font-bold text-green-700">OpenArms</span>
           {links.map(([to, label]) => (
             <NavLink key={to} to={to} end={to === '/'} className={linkClass}>
               {label}
@@ -38,7 +42,11 @@ export default function Layout() {
                 <NavLink to="/profile" className={linkClass}>
                   Profile
                 </NavLink>
-                <button type="button" onClick={handleLogOut} className="rounded px-2 py-1 hover:bg-teal-600">
+                <button
+                  type="button"
+                  onClick={handleLogOut}
+                  className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-100"
+                >
                   Log out
                 </button>
               </>
@@ -47,7 +55,10 @@ export default function Layout() {
                 <NavLink to="/login" className={linkClass}>
                   Log in
                 </NavLink>
-                <NavLink to="/signup" className={linkClass}>
+                <NavLink
+                  to="/signup"
+                  className="rounded-lg bg-green-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-green-700"
+                >
                   Sign up
                 </NavLink>
               </>
@@ -55,7 +66,7 @@ export default function Layout() {
           </span>
         </nav>
       </header>
-      <main className="mx-auto max-w-5xl px-4 py-8">
+      <main className="fade-up mx-auto max-w-5xl px-4 py-10">
         <Outlet />
       </main>
     </div>

@@ -30,7 +30,7 @@ export default function Impact() {
     <section>
       <h1 className="text-2xl font-bold">My impact</h1>
 
-      <div className="mt-4 rounded-lg bg-teal-700 p-6 text-white">
+      <div className="mt-4 rounded-2xl bg-green-600 p-6 text-white">
         <p className="text-sm uppercase tracking-wide opacity-90">Total hours given</p>
         <p className="text-5xl font-bold" data-testid="total-hours">{summary.hours}</p>
         <p className="mt-2">
@@ -43,7 +43,7 @@ export default function Impact() {
       <h2 className="mt-8 text-lg font-semibold">Badges</h2>
       <ul className="mt-3 grid gap-3 sm:grid-cols-2">
         {badges.map((b) => (
-          <li key={b.id} className={`rounded-lg border p-4 ${b.earned ? 'border-teal-700 bg-teal-50' : 'border-slate-200 bg-white'}`}>
+          <li key={b.id} className={`card-lift rounded-xl border p-4 ${b.earned ? 'border-green-300 bg-green-50' : 'border-gray-200 bg-white'}`}>
             <p className="font-semibold">
               {b.earned ? '🏅 ' : '🔒 '}
               {b.name}

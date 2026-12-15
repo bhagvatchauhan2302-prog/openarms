@@ -87,7 +87,7 @@ export default function Admin() {
                 onClick={() => handleComplete(b)}
                 disabled={busy}
                 aria-label={`Mark ${b.title} completed`}
-                className="rounded border border-teal-700 px-3 py-1 text-teal-800 hover:bg-teal-50 disabled:opacity-60"
+                className="rounded-lg border border-green-600 px-3 py-1 text-sm text-green-700 transition-colors hover:bg-green-50 disabled:opacity-60"
               >
                 Mark completed
               </button>
